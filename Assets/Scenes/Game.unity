@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &79400916 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8665088345376657110, guid: 773b03df0bf7a4e9b85eed3db27ab56f, type: 3}
+  m_PrefabInstance: {fileID: 7246659552770417793}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f2679cae5ea04624b99ddb5eb19ee7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonAday.Fighter
 --- !u!1001 &96127354
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -737,6 +748,54 @@ Transform:
   - {fileID: 1388063678}
   - {fileID: 2051770467}
   - {fileID: 829293449}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1108302262
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1108302264}
+  - component: {fileID: 1108302263}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1108302263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108302262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10974be5f8f624d1fa635ae5a32347e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonAday.RoundManager
+  player: {fileID: 79400916}
+  robot: {fileID: 6690624935191652017}
+  robotBrain: {fileID: 7772752924833720876}
+  restartDelay: 2
+--- !u!4 &1108302264
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108302262}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1388063675
@@ -1367,6 +1426,78 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8d1fd34f3ed4d49d1b37669aea6d5c6d, type: 3}
+--- !u!1001 &4068813310033913892
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1109206816310527651, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: m_Name
+      value: Robot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5717794295374210698, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 79400916}
+    - target: {fileID: 9148274765616203356, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 9148274765616203356, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9148274765616203356, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9148274765616203356, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9148274765616203356, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9148274765616203356, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9148274765616203356, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9148274765616203356, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9148274765616203356, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9148274765616203356, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+--- !u!114 &6690624935191652017 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4293219006328423587, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+  m_PrefabInstance: {fileID: 4068813310033913892}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f2679cae5ea04624b99ddb5eb19ee7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonAday.Fighter
 --- !u!1001 &7246659552770417793
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1424,6 +1555,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 773b03df0bf7a4e9b85eed3db27ab56f, type: 3}
+--- !u!114 &7772752924833720876 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5717794295374210698, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+  m_PrefabInstance: {fileID: 4068813310033913892}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbb21c2ed4e85491aac93e1d7c6dc45b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonAday.RobotBrain
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1431,4 +1573,6 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 7246659552770417793}
+  - {fileID: 4068813310033913892}
   - {fileID: 919032694}
+  - {fileID: 1108302264}
