@@ -159,6 +159,19 @@ namespace SonAday
             if (Health.IsDead) Died?.Invoke(this);
         }
 
+        /// <summary>Yeni tur: canı doldurur, başlangıç noktasına ışınlar, bekleme sürelerini sıfırlar.</summary>
+        public void Respawn(Vector2 position)
+        {
+            Health.Reset();
+            transform.position = position;
+            rb.linearVelocity = Vector2.zero;
+            MoveInput = Vector2.zero;
+            dashEndTime = 0f;
+            punchTimer.Reset();
+            fireTimer.Reset();
+            dashTimer.Reset();
+        }
+        
         private void OnDrawGizmosSelected()
         {
             // Sahnede seçiliyken yumruğun menzilini sarı daire olarak gösterir
