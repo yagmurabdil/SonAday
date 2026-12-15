@@ -1,0 +1,7 @@
+{
+    "name": "SonAday.Core",
+    "rootNamespace": "SonAday.Core",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}
