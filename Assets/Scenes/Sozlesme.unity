@@ -964,6 +964,7 @@ MonoBehaviour:
   - "Android temel d\xFCzeyde e\u011Fitildi. Seninle d\xF6v\xFC\u015Ft\xFCk\xE7e \xF6\u011Frenecek ve her hamleni hat\u0131rlayacak."
   - "Madde 7: E\u011Fitim s\u0131ras\u0131nda ya\u015Fanacak yaralanma ve \xF6l\xFCmlerden \u015Firket sorumlu tutulamaz."
   - "S\xF6zle\u015Fmeyi imzal\u0131yor musun?"
+  elapsed: 0
 --- !u!4 &1497231738
 Transform:
   m_ObjectHideFlags: 0

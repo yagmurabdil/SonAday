@@ -2553,6 +2553,7 @@ GameObject:
   - component: {fileID: 1108302264}
   - component: {fileID: 1108302263}
   - component: {fileID: 1108302265}
+  - component: {fileID: 1108302266}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -2606,6 +2607,32 @@ MonoBehaviour:
   pausePanel: {fileID: 330396147}
   robotBrain: {fileID: 7772752924833720876}
   mainMenuScene: MainMenu
+--- !u!114 &1108302266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108302262}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec2e7951d4ea44b9b86914dcc5ec14cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonAday.TrainingBot
+  player: {fileID: 79400916}
+  robot: {fileID: 6690624935191652017}
+  robotBrain: {fileID: 7772752924833720876}
+  roundManager: {fileID: 1108302263}
+  playerController: {fileID: 7246659552770417794}
+  targetRounds: 150
+  speed: 6
+  exportWhenDone: 1
+  preferredDistance: 3.5
+  punchDistance: 1.3
+  actionInterval: 0.15
+  fireChance: 0.6
+  dashChance: 0.08
+  strafeSwitchTime: 1.5
 --- !u!1 &1175620155
 GameObject:
   m_ObjectHideFlags: 0
@@ -4003,6 +4030,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 351993359}
   m_SourcePrefab: {fileID: 100100000, guid: 773b03df0bf7a4e9b85eed3db27ab56f, type: 3}
+--- !u!114 &7246659552770417794 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1472965296093660589, guid: 773b03df0bf7a4e9b85eed3db27ab56f, type: 3}
+  m_PrefabInstance: {fileID: 7246659552770417793}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351993353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9a068ca8aa59446fbbe61d8034642f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SonAday.PlayerController
 --- !u!114 &7772752924833720876 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5717794295374210698, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
