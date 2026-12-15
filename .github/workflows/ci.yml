@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  tests:
+    name: Testler
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Testleri calistir
+        run: |
+          if ls Assets/Tests/EditMode/*.cs >/dev/null 2>&1; then
+            dotnet test CI/SonAday.Tests.csproj --logger "console;verbosity=normal"
+          else
+            echo "Henuz test yok, atlaniyor"
+          fi
