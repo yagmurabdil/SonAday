@@ -1,9 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using SonAday.Core;
 
 namespace SonAday
 {
-    /// <summary>Oyuncu kontrolü: WASD ile hareket, fare ile nişan.</summary>
+    /// <summary>
+    /// Oyuncu kontrolü: WASD hareket, fare nişan,
+    /// Sol tık: Ateş, Sağ tık: Yumruk, Boşluk: Dash.
+    /// </summary>
     [RequireComponent(typeof(Fighter))]
     public class PlayerController : MonoBehaviour
     {
@@ -21,6 +25,7 @@ namespace SonAday
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
             if (keyboard == null || mouse == null || fighter.IsDead) return;
+            if (Time.timeScale == 0f) return; // oyun duraklatılmışsa
 
             Vector2 move = Vector2.zero;
             if (keyboard.wKey.isPressed) move.y += 1;
@@ -32,6 +37,10 @@ namespace SonAday
             Vector3 mousePos = mouse.position.ReadValue();
             mousePos.z = -cam.transform.position.z;
             fighter.AimAt(cam.ScreenToWorldPoint(mousePos));
+
+            if (mouse.leftButton.isPressed) fighter.TryUse(ActionType.Ates);
+            if (mouse.rightButton.wasPressedThisFrame) fighter.TryUse(ActionType.Yumruk);
+            if (keyboard.spaceKey.wasPressedThisFrame) fighter.TryUse(ActionType.Dash);
         }
     }
 }

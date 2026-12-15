@@ -263,6 +263,18 @@ MonoBehaviour:
   maxHealth: 100
   moveSpeed: 5
   aimPivot: {fileID: 6005414525310779770}
+  punchDamage: 12
+  punchRange: 0.9
+  punchRadius: 0.6
+  punchCooldown: 0.5
+  bulletPrefab: {fileID: 8456555148438046220, guid: cd71bfa0f55f74ed68b98df159f7a5f0, type: 3}
+  firePoint: {fileID: 7644469541722101154}
+  bulletSpeed: 12
+  bulletDamage: 8
+  fireCooldown: 0.4
+  dashSpeed: 16
+  dashDuration: 0.18
+  dashCooldown: 1.2
 --- !u!114 &1472965296093660589
 MonoBehaviour:
   m_ObjectHideFlags: 0
