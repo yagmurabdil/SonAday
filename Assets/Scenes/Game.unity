@@ -261,7 +261,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8665088345376657110, guid: 773b03df0bf7a4e9b85eed3db27ab56f, type: 3}
   m_PrefabInstance: {fileID: 7246659552770417793}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 351993353}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f2679cae5ea04624b99ddb5eb19ee7a, type: 3}
@@ -1177,127 +1177,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5306257998737859094, guid: 8d1fd34f3ed4d49d1b37669aea6d5c6d, type: 3}
   m_PrefabInstance: {fileID: 610464814}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &351993353 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7786656791335024125, guid: 773b03df0bf7a4e9b85eed3db27ab56f, type: 3}
-  m_PrefabInstance: {fileID: 7246659552770417793}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &351993359
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 351993353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69258cd5a93c64439bbbe1f8175b35e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SonAday.FighterAudio
-  punchClip: {fileID: 8300000, guid: b6ce82c268150494e9307d6d21ecb5e4, type: 3}
-  fireClip: {fileID: 8300000, guid: 04056bf072d724faab33f5ccbd58230d, type: 3}
-  dashClip: {fileID: 8300000, guid: c35691b6f8823415e9ac26b05cf31578, type: 3}
-  hurtClip: {fileID: 8300000, guid: a8682873491f14968a5d9b5a53852b1d, type: 3}
-  deathClip: {fileID: 8300000, guid: bc96de95059d14d379354f9dececf281, type: 3}
-  volume: 0.8
-  pitchVariation: 0.1
---- !u!82 &351993360
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 351993353}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &389627559
 GameObject:
   m_ObjectHideFlags: 0
@@ -5006,10 +4885,10 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1109206816310527651, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7772752924833720882}
+      addedObject: {fileID: 7772752924833720888}
     - targetCorrespondingSourceObject: {fileID: 1109206816310527651, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7772752924833720881}
+      addedObject: {fileID: 7772752924833720887}
   m_SourcePrefab: {fileID: 100100000, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
 --- !u!114 &6690624935191652017 stripped
 MonoBehaviour:
@@ -5077,20 +4956,14 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7786656791335024125, guid: 773b03df0bf7a4e9b85eed3db27ab56f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 351993360}
-    - targetCorrespondingSourceObject: {fileID: 7786656791335024125, guid: 773b03df0bf7a4e9b85eed3db27ab56f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 351993359}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 773b03df0bf7a4e9b85eed3db27ab56f, type: 3}
 --- !u!114 &7246659552770417794 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1472965296093660589, guid: 773b03df0bf7a4e9b85eed3db27ab56f, type: 3}
   m_PrefabInstance: {fileID: 7246659552770417793}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 351993353}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9a068ca8aa59446fbbe61d8034642f1, type: 3}
@@ -5107,7 +4980,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbb21c2ed4e85491aac93e1d7c6dc45b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SonAday.RobotBrain
---- !u!114 &7772752924833720881
+--- !u!212 &7772752924833720886 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 3061003616910229984, guid: 11af5acdb33fa4bc2b49e21c96fda3ae, type: 3}
+  m_PrefabInstance: {fileID: 4068813310033913892}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7772752924833720887
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5116,113 +4994,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 292442921}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69258cd5a93c64439bbbe1f8175b35e7, type: 3}
+  m_Script: {fileID: 11500000, guid: 0051b0590ffa441daab67cd6285d8a70, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SonAday.FighterAudio
-  punchClip: {fileID: 8300000, guid: b6ce82c268150494e9307d6d21ecb5e4, type: 3}
-  fireClip: {fileID: 8300000, guid: 04056bf072d724faab33f5ccbd58230d, type: 3}
-  dashClip: {fileID: 8300000, guid: c35691b6f8823415e9ac26b05cf31578, type: 3}
-  hurtClip: {fileID: 8300000, guid: a8682873491f14968a5d9b5a53852b1d, type: 3}
-  deathClip: {fileID: 8300000, guid: bc96de95059d14d379354f9dececf281, type: 3}
-  volume: 0.8
-  pitchVariation: 0.1
---- !u!82 &7772752924833720882
-AudioSource:
+  m_EditorClassIdentifier: Assembly-CSharp::SonAday.FighterAnimator
+  animator: {fileID: 7772752924833720888}
+  body: {fileID: 7772752924833720886}
+--- !u!95 &7772752924833720888
+Animator:
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 292442921}
   m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: e6709378b5e2043a582bf87346726729, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
