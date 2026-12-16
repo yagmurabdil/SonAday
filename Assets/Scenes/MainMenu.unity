@@ -418,7 +418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 130c272e6984b4d68ad2da66a2fac2d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SonAday.MainMenu
-  gameScene: Game
+  gameScene: Sozlesme
   pretrainedButton: {fileID: 211840427}
   infoText: {fileID: 560065986}
 --- !u!4 &654938296
