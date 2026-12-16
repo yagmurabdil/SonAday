@@ -1,263 +1,306 @@
-# SonAday
+# Son Aday
 
-> **Yıl 2087. Savaşlar artık insanlarla değil, androidlerle yapılıyor.**
-> Şirket, yeni muharebe androidini eğitecek son bir aday arıyor. O aday sensin.
+**Bursa Teknik Üniversitesi – BLM0364 Oyun Programlama Dersi Dönem Projesi**
 
-**SonAday**, yukarıdan bakışlı bir 2D dövüş oyunu. Arenada **Q-Learning ile seninle dövüştükçe öğrenen** bir robota karşı savaşıyorsun. Robotun hazır kuralları yok; ne yapacağını deneyerek öğreniyor ve her hamleni hatırlıyor.
+Son Aday, oyun süresince öğrenen yapay zekâ tabanlı bir rakibe karşı oynanan, üstten görünümlü iki boyutlu bir arena dövüş oyunudur.
 
-Oyun Programlama dersi dönem projesi olarak Unity ile geliştirildi.
+- **Oynanabilir sürüm (itch.io):** [Son Aday – itch.io](https://vera-degerli.itch.io/sonaday)
+- **Oynanış videosu:** [Son Aday – Oynanış Videosu](https://youtu.be/QPeyZS-1BvA)
 
-<!-- 📸 EKRAN GÖRÜNTÜSÜ 1 — KAPAK
-     Ne çekilmeli: Oyuncu ile robotun arenada karşı karşıya olduğu, mermilerin uçtuğu, can
-     çubuklarının ve skor tablosunun göründüğü hareketli bir an. README'nin en dikkat çekici
-     görseli bu olacak. Mümkünse kısa bir GIF (5-10 saniye) daha da iyi olur.
-     Dosya: docs/screenshots/kapak.png (veya kapak.gif) -->
-![SonAday oynanış](docs/screenshots/kapak.png)
+![Son Aday – arena](<docs/screenshots/Ekran görüntüsü 2026-12-16 181543.png>)
 
 ---
 
 ## İçindekiler
-- [Hikâye](#hikâye)
-- [Nasıl Oynanır](#nasıl-oynanır)
-- [Öğrenen Robot](#öğrenen-robot)
-- [Kurulum](#kurulum)
-- [Proje Yapısı](#proje-yapısı)
-- [Testler](#testler)
-- [Ön Eğitimli Modeli Yeniden Üretmek](#ön-eğitimli-modeli-yeniden-üretmek)
 
-
----
-
-## Hikâye
-
-Oyun bir **sözleşme sahnesiyle** başlar. Metinler daktilo efektiyle tek tek yazılır: şirket sana ömür boyu yetecek bir ödül vaat eder, ama sözleşmenin 7. maddesi eğitim sırasında yaşanacak ölümlerden şirketin sorumlu tutulamayacağını söyler. **İmzala** dediğin anda arenaya girersin.
-
-<!-- 📸 EKRAN GÖRÜNTÜSÜ 2 — SÖZLEŞME SAHNESİ
-     Ne çekilmeli: Sozlesme sahnesinde son satır ("Sözleşmeyi imzalıyor musun?") tamamen yazılmış
-     ve "İmzala" butonu görünür halde. İstersen "Madde 7" satırının göründüğü ikinci bir görüntü ekle.
-     Dosya: docs/screenshots/sozlesme.png -->
-![Sözleşme sahnesi](docs/screenshots/sozlesme.png)
+1. [Hikâye](#1-hikâye)
+2. [Oynanış](#2-oynanış)
+3. [Kontroller](#3-kontroller)
+4. [Yapay Zekâ Modeli](#4-yapay-zekâ-modeli)
+5. [Ekran Görüntüleri](#5-ekran-görüntüleri)
+6. [Teknik Yapı](#6-teknik-yapı)
+7. [Geliştirme Süreci, Testler ve Sürekli Entegrasyon](#7-geliştirme-süreci-testler-ve-sürekli-entegrasyon)
+8. [Projenin Çalıştırılması](#8-projenin-çalıştırılması)
+9. [Kaynaklar ve Lisanslar](#9-kaynaklar-ve-lisanslar)
+10. [Proje Ekibi](#10-proje-ekibi)
 
 ---
 
-## Nasıl Oynanır
+## 1. Hikâye
 
-### Kontroller
+Oyun, 2087 yılında geçmektedir. Bu dönemde savaşlar insanlar yerine androidler tarafından yürütülmektedir.
 
-| Tuş | Aksiyon |
+Bir şirket, geliştirdiği yeni muharebe androidini eğitmek amacıyla gerçek bir rakip aramaktadır. Adaya yüksek miktarda maddi ödül vaat edilmekle birlikte, sözleşmenin 7. maddesi eğitim sırasında meydana gelebilecek yaralanma ve ölümlerden şirketin sorumlu tutulamayacağını açıkça belirtmektedir.
+
+Bu göreve daha önce başvuran adayların hiçbiri eğitimi tamamlayamamıştır. Oyuncu, programa kabul edilen son adaydır. Sözleşmeyi imzalayan oyuncu, her karşılaşmada öğrenen ve oyuncunun hamlelerini hatırlayan androide karşı arenada mücadele eder. Mücadelenin sonunda oyuncu ya sözleşmeyi başarıyla tamamlar ya da sözleşmenin 7. maddesiyle karşı karşıya kalır.
+
+---
+
+## 2. Oynanış
+
+### 2.1. Oyun Akışı
+
+1. **Ana menü:** Oyuncu, rakip androidin kullanacağı yapay zekâ modelini seçer.
+   - **Ön Eğitimli Robot:** Android, önceden eğitilmiş bir modelle başlar ve ilk andan itibaren öğrenilmiş stratejiyi uygular.
+   - **Eğitimsiz Robot:** Android, boş bir modelle ve tamamen rastgele kararlarla başlar; oyun ilerledikçe oyuncuya karşı öğrenir.
+2. **Sözleşme sahnesi:** Oyunun hikâyesi daktilo efektiyle aktarılır. Oyuncu metni tıklayarak ilerletir ve **İmzala** butonuyla karşılaşmayı başlatır.
+3. **Arena:** Oyuncu ile android, engellerle donatılmış arenada karşılaşır.
+4. **Maç sonu ekranı:** Oyuncu kazandığında "Sözleşme Tamamlandı", kaybettiğinde "Öldün" ekranı görüntülenir. Bu ekrandan maç yeniden başlatılabilir veya ana menüye dönülebilir.
+
+### 2.2. Maç Kuralları
+
+- Canı tükenen taraf **turu** kaybeder.
+- İki turu ilk kazanan taraf **seti** kazanır.
+- İki seti ilk kazanan taraf **maçı** kazanır. Bir maç en fazla dokuz tur sürer.
+- Ekranın üst kısmında güncel set, tur ve skor bilgisi gösterilir.
+- Arenadaki engeller mermileri durdurur ve siper olarak kullanılabilir.
+
+### 2.3. Aksiyonlar
+
+Oyuncu ve android aynı üç aksiyona sahiptir. Android bu aksiyonları yalnızca yapay zekâ modelinin verdiği kararlar doğrultusunda kullanır.
+
+| Aksiyon | Açıklama | Hasar | Bekleme Süresi |
+|---|---|---|---|
+| Yumruk | Yakın mesafedeki rakibe uygulanan vuruş | 12 | 0,5 sn |
+| Ateş | Nişan yönünde ilerleyen mermi | 8 | 0,4 sn |
+| Dash | Hızlı kaçış hareketi (dodge); hareket süresince hasar alınmaz | – | 1,2 sn |
+
+### 2.4. Menüler
+
+| Menü | Seçenekler |
 |---|---|
-| `W` `A` `S` `D` | Hareket |
+| Ana menü | Nasıl Oynanır?, Ön Eğitimli Robot, Eğitimsiz Robot, Çıkış |
+| Duraklatma menüsü (Esc) | Devam Et, Yeniden Başlat, Ana Menü |
+| Maç sonu ekranı | Tekrar Oyna, Ana Menü |
+
+### 2.5. Ses ve Görsel Öğeler
+
+- Yumruk, ateş, dash, hasar alma ve ölüm durumları için ayrı ses efektleri kullanılmıştır.
+- Arena sahnesinde döngü hâlinde çalan bir arka plan müziği bulunmaktadır.
+- Karakterler, durma ve yürüme animasyonlarına sahiptir ve hareket yönüne göre yön değiştirir.
+- Ekranın sağ alt köşesinde androidin yapay zekâ durumunu (model türü, rastgele karar oranı, toplam karar sayısı ve son karar) anlık olarak gösteren bir bilgi paneli yer almaktadır.
+
+---
+
+## 3. Kontroller
+
+| Tuş | İşlev |
+|---|---|
+| W, A, S, D | Hareket |
 | Fare | Nişan alma |
-| Sol tık (basılı tutulabilir) | **Ateş**: uzak mesafe, düşük hasar |
-| Sağ tık | **Yumruk**: yakın mesafe, yüksek hasar |
-| `Boşluk` | **Dash**: hızlı atılma, uzun bekleme süresi |
-| `Esc` | Duraklatma menüsü |
+| Sol tık (basılı tutularak) | Ateş |
+| Sağ tık | Yumruk |
+| Space | Dash |
+| Esc | Duraklatma menüsü |
 
-Sen ve robot aynı üç aksiyonu kullanırsınız, ikiniz de 100 canla başlarsınız. Her aksiyonun bir bekleme süresi (cooldown) vardır.
-
-| Aksiyon | Hasar | Bekleme süresi |
-|---|---|---|
-| Yumruk | 12 | 0.5 sn |
-| Ateş | 8 | 0.4 sn |
-| Dash | – | 1.2 sn |
-
-### Maç sistemi
-
-Maçlar tenis gibi **setli** oynanır:
-- Bir **turu**, rakibinin canını sıfıra indiren kazanır.
-- **2 turu** ilk kazanan **seti** alır.
-- **2 seti** ilk kazanan **maçı** alır.
-
-Maçı kazanırsan sözleşme tamamlanır. Kaybedersen... Madde 7'yi hatırla.
-
-<!-- 📸 EKRAN GÖRÜNTÜSÜ 3 — OYUN EKRANI (HUD)
-     Ne çekilmeli: Oyun sırasında can çubukları, set/tur skoru ve sağdaki "Robot yapay zekâsı"
-     bilgi paneli net görünecek şekilde. Ekrandaki önemli yerleri okla işaretlersen daha anlaşılır olur.
-     Dosya: docs/screenshots/hud.png -->
-![Oyun ekranı](docs/screenshots/hud.png)
-
-<!-- 📸 EKRAN GÖRÜNTÜSÜ 4 — MAÇ SONU
-     Ne çekilmeli: Maç sonu paneli. Yan yana iki görüntü güzel olur: kazanınca
-     "Sözleşme tamamlandı", kaybedince "Öldün" ekranı.
-     Dosyalar: docs/screenshots/kazandin.png ve docs/screenshots/oldun.png -->
-| Kazanınca | Kaybedince |
-|---|---|
-| ![Kazandın](docs/screenshots/kazandin.png) | ![Öldün](docs/screenshots/oldun.png) |
+Sözleşme sahnesinde metin, sol tık veya Space tuşu ile ilerletilir.
 
 ---
 
-## Öğrenen Robot
+## 4. Yapay Zekâ Modeli
 
-Robotun kodunda *"yakınsa yumruk at"* gibi **hiçbir hazır kural yok**. Bütün kararlarını bir **Q-Learning** modeli veriyor ve her 0.2 saniyede bir şu döngüyü tekrarlıyor:
+Rakip androidin karar mekanizması, herhangi bir harici kütüphane veya API kullanılmadan C# dilinde geliştirilmiş bir **Q-Learning** (pekiştirmeli öğrenme) modelidir. Model tamamen oyuncunun cihazında çalışmakta ve oyun süresince eğitilmektedir.
 
-1. **Gözlem**: Dünyayı tek bir durum numarasına çevirir.
-2. **Öğrenme**: Bir önceki kararın sonucunda aldığı ödülle modelini günceller.
-3. **Karar**: Bir hareket ya da aksiyon seçer.
-4. **Uygulama**: Seçtiği kararı uygular.
+### 4.1. Çalışma Prensibi
 
-### Robot neyi "görüyor"? (64 durum)
+Android her 0,2 saniyede bir karar verir. Her karar adımı üç aşamadan oluşur:
 
-| Özellik | Değerler |
+1. **Durumun gözlemlenmesi.** Oyun durumu aşağıdaki özellikler kullanılarak 64 farklı duruma indirgenir:
+   - Oyuncuya olan mesafe (dört kademe)
+   - Oyuncunun görüş alanında olup olmadığı (arada engel bulunup bulunmadığı)
+   - Oyuncunun yakın zamanda saldırı gerçekleştirip gerçekleştirmediği
+   - Androidin canının kritik seviyenin altında olup olmadığı
+   - Androidin canının oyuncunun canından fazla olup olmadığı
+2. **Aksiyonun seçilmesi.** Model yedi aksiyon arasından seçim yapar: dört hareket (yaklaşma, uzaklaşma, sola kayma, sağa kayma) ve üç saldırı/kaçış aksiyonu (yumruk, ateş, dash). Seçim ε-açgözlü (epsilon-greedy) stratejiyle yapılır: ε olasılıkla rastgele bir aksiyon denenir, aksi hâlde o ana kadar öğrenilen en iyi aksiyon seçilir.
+3. **Öğrenme.** Elde edilen ödüle göre Q-tablosu aşağıdaki formülle güncellenir:
+
+   `Q(s, a) ← Q(s, a) + α · [ r + γ · max Q(s', a') − Q(s, a) ]`
+
+### 4.2. Ödül Yapısı
+
+| Olay | Ödül |
 |---|---|
-| Rakibe mesafe | Yumruk mesafesi / yakın / orta / uzak |
-| Görüş hattı açık mı | Evet / Hayır |
-| Tehdit altında mı | Evet / Hayır |
-| Kendi canı düşük mü (< %35) | Evet / Hayır |
-| Can üstünlüğü kendisinde mi | Evet / Hayır |
+| Oyuncuya hasar verme | + (hasar × 0,1) |
+| Hasar alma | − (hasar × 0,1) |
+| Turu kazanma | + 10 |
+| Turu kaybetme | − 10 |
+| Her karar adımı | − 0,01 |
 
-### Robot ne yapabiliyor? (7 aksiyon)
-`Yaklaş` · `Uzaklaş` · `Sola kay` · `Sağa kay` · `Yumruk` · `Ateş` · `Dash`
+Her karar adımında verilen küçük negatif ödül, androidin pasif kalmasını önlemeye yöneliktir.
 
-### Ödül ve cezalar
+### 4.3. Model Parametreleri
 
-| Olay | Puan |
+| Parametre | Değer |
 |---|---|
-| Turu kazanmak | +10 |
-| Turu kaybetmek | −10 |
-| Rakibe hasar vermek | +0.1 / hasar puanı |
-| Hasar almak | −0.1 / hasar puanı |
-| Her karar (oyalanmasın diye) | −0.01 |
+| Öğrenme oranı (α) | 0,15 |
+| İndirim katsayısı (γ) | 0,9 |
+| Başlangıç rastgele karar oranı (ε) | 1,0 |
+| ε azalma çarpanı (her kararda) | 0,997 |
+| En düşük ε | 0,05 |
 
-### Model parametreleri
+Eğitimsiz model tamamen rastgele kararlarla başlar. Rastgele karar oranı her kararda azaltılır ve android zamanla öğrendiği stratejiyi uygulamaya başlar. Öğrenilen model her turun sonunda ve oyundan çıkışta kaydedilir; böylece oyun yeniden başlatıldığında da öğrenme devam eder.
 
-| Parametre | Değer | Anlamı |
-|---|---|---|
-| α (alpha) | 0.15 | Öğrenme hızı |
-| γ (gamma) | 0.9 | Geleceğe verilen önem |
-| ε (epsilon) | 1 → 0.05 | Rastgele karar oranı, her kararda ×0.997 azalır |
+### 4.4. Kural Tabanlı Karar Mekanizmasının Bulunmaması
 
-### İki mod
+Androidin hangi aksiyonu hangi durumda kullanacağına yalnızca Q-Learning modeli karar verir. Kodda koşula dayalı bir aksiyon seçimi bulunmamaktadır. Modele uygulanan tek kısıt, bekleme süresi dolmamış aksiyonların seçilememesidir (action masking). Bu kısıt bir karar kuralı değil, oyuncu için de geçerli olan bir oyun kuralıdır.
 
-Ana menüde robotun nasıl başlayacağını seçersin:
+### 4.5. Ön Eğitimli ve Eğitimsiz Model
 
-- **Ön eğitimli robot**: Kural tabanlı bir eğitim botuna karşı yaklaşık 150 tur oynayarak önceden eğitilmiş modelle başlar.
-- **Eğitimsiz robot**: Sıfırdan başlar. İlk kararları tamamen rastgeledir, seninle dövüştükçe öğrenir. Öğrenmeyi canlı izlemek için bu modu öneriyoruz.
-
-Oyun ekranındaki yapay zekâ panelinde robotun **rastgele karar oranının** zamanla düştüğünü ve son kararının *rastgele* mi yoksa *öğrenilmiş* mi olduğunu görebilirsin.
-
-<!-- 📸 EKRAN GÖRÜNTÜSÜ 5 — ANA MENÜ
-     Ne çekilmeli: "Ön eğitimli robot" ve "Eğitimsiz robot" butonlarının ve altlarındaki
-     açıklama yazısının göründüğü ana menü.
-     Dosya: docs/screenshots/ana-menu.png -->
-![Ana menü](docs/screenshots/ana-menu.png)
-
-<!-- 📸 EKRAN GÖRÜNTÜSÜ 6 — ÖĞRENME KARŞILAŞTIRMASI (isteğe bağlı ama etkileyici)
-     Ne çekilmeli: Eğitimsiz modda yapay zekâ panelinin iki ayrı anı: oyunun başında
-     (rastgele karar oranı ~%100) ve birkaç tur sonra (oran belirgin şekilde düşmüş).
-     Robotun öğrendiğini görsel olarak kanıtlar.
-     Dosyalar: docs/screenshots/ai-baslangic.png ve docs/screenshots/ai-sonra.png -->
-| Başlangıçta | Birkaç tur sonra |
-|---|---|
-| ![Yapay zekâ başlangıç](docs/screenshots/ai-baslangic.png) | ![Yapay zekâ sonra](docs/screenshots/ai-sonra.png) |
+- İki seçenek de aynı model türünü (`QAgent`) kullanır; aralarındaki tek fark başlangıçtaki Q-tablosudur.
+- Ön eğitimli model `Assets/Resources/robot_onegitimli.txt` dosyasında saklanmaktadır. Oyun bu dosyayı yalnızca okur ve dosyanın üzerine hiçbir koşulda yazmaz.
+- Eğitimsiz modun ilerlemesi ayrı bir kayıtta tutulur. Dolayısıyla eğitimsiz modda oynanması ön eğitimli modeli etkilemez.
+- Ön eğitimli model, yalnızca Unity editöründe çalışan bir eğitim botu (`TrainingBot`) aracılığıyla üretilmiştir. Bu bot androidi değil oyuncu karakterini kontrol eder ve kural tabanlı çalışır. Android, hızlandırılmış oyun ortamında bu bota karşı çok sayıda tur oynayarak eğitilmiştir. Eğitim botu, oyunun yayımlanan sürümünde devre dışıdır.
 
 ---
 
-## Kurulum
+## 5. Ekran Görüntüleri
 
-### Gereksinimler
-- [Unity Hub](https://unity.com/download)
-- **Unity 6000.6.2f1**: Farklı bir sürüm projeyi yükseltmeye çalışır, ekipte herkes aynı sürümü kullanmalı.
-- [Git](https://git-scm.com) veya [GitHub Desktop](https://desktop.github.com)
+### Ana Menü
+Rakip androidin yapay zekâ modelinin seçildiği ana menü.
 
-### Adımlar
+![Ana menü](<docs/screenshots/Ekran görüntüsü 2026-12-16 181426.png>)
 
-```bash
-git clone https://github.com/yagmurabdil/SonAday.git
-```
+### Nasıl Oynanır?
+Ana menüden açılan kontroller ekranı.
 
-1. Unity Hub → **Projects → Add → Add project from disk** → `SonAday` klasörünü seç.
-2. Projeyi aç. İlk açılışta paketler indirileceği için birkaç dakika sürebilir.
-3. TextMesh Pro "Import TMP Essentials" diye sorarsa kabul et.
-4. `Assets/Scenes/MainMenu.unity` sahnesini aç ve **Play** düğmesine bas.
+![Nasıl oynanır ekranı](<docs/screenshots/Ekran görüntüsü 2026-12-16 181436.png>)
 
-### Güncellemeleri çekmek
+### Sözleşme Sahnesi
+Hikâye daktilo efektiyle aktarılır; son satırda **İmzala** butonu görünür.
 
-Unity'yi kapat, sonra:
+| Giriş | İmza |
+|---|---|
+| ![Sözleşme sahnesi – giriş](<docs/screenshots/Ekran görüntüsü 2026-12-16 181504.png>) | ![Sözleşme sahnesi](<docs/screenshots/Ekran görüntüsü 2026-12-16 181522.png>) |
 
-```bash
-git pull
-```
+### Arena
+Üstte set, tur ve skor bilgisi; sol ve sağ üstte can göstergeleri; sağ altta androidin yapay zekâ paneli (model türü, rastgele karar oranı, toplam karar sayısı ve son karar) yer alır.
+
+![Arena](<docs/screenshots/Ekran görüntüsü 2026-12-16 181543.png>)
+
+### Tur Sonu
+Bir tur bittiğinde sonucu ekranda gösterilir; kısa bir bekleme sonrasında yeni tur başlar.
+
+![Tur sonu – Robot kazandı](<docs/screenshots/Ekran görüntüsü 2026-12-16 181701.png>)
+
+### Duraklatma Menüsü
+Esc tuşuyla açılan duraklatma menüsü.
+
+![Duraklatma menüsü](<docs/screenshots/Ekran görüntüsü 2026-12-16 181726.png>)
 
 ---
 
-## Proje Yapısı
+## 6. Teknik Yapı
+
+| Bileşen | Kullanılan Teknoloji |
+|---|---|
+| Oyun motoru | Unity 6 (6000.6.2f1), Universal 2D (URP) |
+| Programlama dili | C# |
+| Girdi sistemi | Unity Input System |
+| Test altyapısı | NUnit |
+| Sürekli entegrasyon | GitHub Actions |
+
+### 6.1. Klasör Yapısı
 
 ```
 Assets/
 ├── Scenes/
-│   ├── MainMenu.unity       # Ana menü: model seçimi
-│   ├── Sozlesme.unity       # Giriş/sözleşme sahnesi
-│   └── Game.unity           # Arena
+│   ├── MainMenu.unity          Ana menü
+│   ├── Sozlesme.unity          Sözleşme (hikâye) sahnesi
+│   └── Game.unity              Arena
 ├── Scripts/
-│   ├── Core/                # Unity'den bağımsız, test edilebilir mantık
-│   │   ├── QAgent.cs        # Q-Learning modeli
-│   │   ├── RobotAI.cs       # Durum kodlama, aksiyonlar, ödüller
-│   │   ├── Match.cs         # Setli maç sistemi
-│   │   ├── Actions.cs       # Aksiyonlar ve bekleme süreleri
-│   │   ├── Health.cs        # Can sistemi
-│   │   └── ...
-│   ├── Fighter.cs           # Oyuncu ve robotun ortak savaşçı sınıfı
-│   ├── PlayerController.cs  # Klavye/fare kontrolü
-│   ├── RobotBrain.cs        # Robotun karar döngüsü
-│   ├── RoundManager.cs      # Tur ve set yönetimi
-│   ├── TrainingBot.cs       # Ön eğitim için kural tabanlı rakip
-│   ├── ModelStore.cs        # Modelin kaydedilmesi ve yüklenmesi
-│   └── ...                  # Arayüz, ses, menüler
-├── Prefabs/                 # Oyuncu, Robot, Mermi, Blok
+│   ├── Core/                   Unity'den bağımsız, test edilebilir oyun mantığı
+│   │   ├── QAgent.cs           Q-Learning modeli
+│   │   ├── RobotAI.cs          Durum kodlama, aksiyon listesi ve ödüller
+│   │   ├── Actions.cs          Aksiyon türleri ve bekleme süresi sayacı
+│   │   ├── Health.cs           Can sistemi
+│   │   ├── Match.cs            Setli maç sistemi ve maç metinleri
+│   │   ├── MenuLogic.cs        Duraklatma durumu ve arayüz metinleri
+│   │   ├── Dialogue.cs         Sözleşme metni akışı ve daktilo efekti
+│   │   └── TrainingPlan.cs     Ön eğitim oturumu planı
+│   ├── Fighter.cs              Oyuncu ve androidin ortak dövüşçü sınıfı
+│   ├── PlayerController.cs     Klavye ve fare kontrolü
+│   ├── RobotBrain.cs           Yapay zekâ modelinin androide bağlanması
+│   ├── ModelStore.cs           Modellerin kaydedilmesi ve yüklenmesi
+│   ├── RoundManager.cs         Tur, set ve maç yönetimi
+│   ├── Bullet.cs               Mermi davranışı
+│   ├── GameUI.cs               Can göstergeleri, skor ve yapay zekâ paneli
+│   ├── PauseMenu.cs            Duraklatma menüsü
+│   ├── MatchEndPanel.cs        Maç sonu ekranı
+│   ├── MainMenu.cs             Ana menü
+│   ├── IntroScene.cs           Sözleşme sahnesi
+│   ├── FighterAudio.cs         Aksiyon ses efektleri
+│   ├── FighterAnimator.cs      Karakter animasyonları
+│   └── TrainingBot.cs          Ön eğitim botu (yalnızca editörde)
+├── Tests/EditMode/             Birim testleri
 ├── Resources/
-│   └── robot_onegitimli.txt # Ön eğitimli Q tablosu
-├── Sounds/
-└── Tests/EditMode/          # Birim testleri
+│   └── robot_onegitimli.txt    Ön eğitimli model
+├── Animation/                  Animasyon klipleri ve Animator Controller dosyaları
+├── Prefabs/                    Oyuncu, Robot, Mermi ve Blok prefab'ları
+├── Sounds/                     Ses efektleri ve müzik
+└── Sprites/                    Karakter, arena ve menü görselleri
 ```
-
-**Mimari not:** Oyun mantığının önemli kısmı (`Scripts/Core`) Unity'ye bağımlı değil. Bu sayede bu kodlar Unity açılmadan, sıradan .NET testleriyle test edilebiliyor. `Fighter` sınıfı kimin kontrol ettiğini bilmez: `PlayerController` da `RobotBrain` da ona yalnızca "şu aksiyonu kullan" der.
 
 ---
 
-## Testler
+## 7. Geliştirme Süreci, Testler ve Sürekli Entegrasyon
 
-Birim testleri `Assets/Tests/EditMode` klasöründe: aksiyonlar, can, maç sistemi, menü mantığı, diyalog, yapay zekâ ve eğitim planı.
+Proje, geliştirme sürecinin başından itibaren bu GitHub deposu üzerinden yürütülmüştür.
 
-**Unity içinde:** Window → General → **Test Runner** → EditMode → **Run All**
+- Her özellik ayrı bir dalda (`feature/...`, `fix/...`) geliştirilmiş ve Pull Request aracılığıyla `main` dalına aktarılmıştır. Oyun koduna ait değişikliklerin tamamı Pull Request ile birleştirilmiştir.
+- Oyun mantığı, Unity'den bağımsız `SonAday.Core` katmanında toplanmıştır. Bu yapı sayesinde her özellik için birim testleri yazılabilmiştir.
+- GitHub Actions üzerinde tanımlı iş akışı (`.github/workflows/ci.yml`), her Pull Request'te testleri otomatik olarak çalıştırmaktadır.
 
-**Unity olmadan (komut satırı):**
-```bash
+| Test Dosyası | Kapsam |
+|---|---|
+| `HealthTests` | Can sistemi |
+| `ActionTests` | Aksiyonlar ve bekleme süreleri |
+| `RobotAITests` | Q-Learning modeli, durum kodlama, ödüller, model kaydetme ve yükleme |
+| `MenuTests` | Duraklatma menüsü ve arayüz metinleri |
+| `DialogueTests` | Sözleşme sahnesi metin akışı |
+| `TrainingTests` | Ön eğitim planı |
+| `MatchTests` | Set ve maç sistemi, maç sonu metinleri |
+
+---
+
+## 8. Projenin Çalıştırılması
+
+1. Depo klonlanır:
+   ```
+   git clone https://github.com/yagmurabdil/SonAday.git
+   ```
+2. Unity Hub üzerinden **Add project from disk** seçeneğiyle `SonAday` klasörü eklenir.
+3. Proje, Unity **6000.6.2f1** sürümüyle açılır.
+4. `Assets/Scenes/MainMenu.unity` sahnesi açılarak **Play** butonuna basılır.
+
+Birim testleri Unity içinde **Window → General → Test Runner → EditMode → Run All** yoluyla veya komut satırından aşağıdaki komutla çalıştırılabilir:
+
+```
 dotnet test CI/SonAday.Tests.csproj
 ```
 
-Her push ve Pull Request'te testler **GitHub Actions** üzerinde otomatik çalışır.
+---
 
+## 9. Kaynaklar ve Lisanslar
+
+| Varlık | Nerede kullanıldı | Kaynak | Lisans |
+|---|---|---|---|
+| Karakter, zemin ve engel görselleri | Oyuncu ve android karakterleri, arena zemini ve arenadaki engeller | [Neo Zero – Cyberpunk City Top-Down Tileset](https://yaninyunus.itch.io/neo-zero-cyberpunk-city-tileset), yanin | Ücretsiz sürüm; ticari olmayan kullanım, kaynak gösterilmesi zorunlu |
+| Ana menü arka planı ve arka plan müziği | Ana menü ve sözleşme sahnesinin şehir arka planı, oyun içi arka plan müziği | [Warped City 2](https://ansimuz.itch.io/warped-city-2), Luis Zuno (ansimuz) | Kişisel ve ticari projelerde kullanılabilir, kaynak gösterilmesi zorunlu değil |
+| Ses efektleri | Yumruk, ateş, dash, hasar alma ve ölüm ses efektleri | [Combat Impacts SFX (Free)](https://synthforge-sfx.itch.io/combat-impacts-sfx-free), SynthForge SFX | SES_LISANSI |
+
+Projedeki kaynak kodun tamamı bu proje kapsamında yazılmıştır.
+
+<!-- İSTEĞE BAĞLI: Dersin yapay zekâ kullanım politikasına göre aşağıdaki bölümü açın ya da silin.
+## Yapay Zekâ Asistanı Kullanımı
+Geliştirme sürecinde bir yapay zekâ asistanından yardım alınmıştır.
+-->
 
 ---
 
-## Ön Eğitimli Modeli Yeniden Üretmek
+## 10. Proje Ekibi
 
-Ödül değerlerini ya da durum yapısını değiştirirsen eski model geçersiz kalır ve yeniden eğitilmesi gerekir.
-
-1. `Game` sahnesinde **TrainingBot** bileşenini etkinleştir.
-2. Inspector'dan tur sayısını (`targetRounds`, varsayılan 150) ve oyun hızını (`speed`, 1-10 arası) ayarla.
-3. **Play**'e bas. Eğitim botu oyuncunun yerine geçer ve oyun hızlanır.
-4. Eğitim bitince model otomatik olarak `Assets/Resources/robot_onegitimli.txt` dosyasına kaydedilir.
-
-> TrainingBot yalnızca Unity editöründe çalışır, oyunun build'inde kendini kapatır. Kendisi bir yapay zekâ değildir, sadece robota rakip olur.
-
-<!-- 📸 EKRAN GÖRÜNTÜSÜ 8 — EĞİTİM OTURUMU (isteğe bağlı)
-     Ne çekilmeli: Eğitim sırasında oyun ekranı ve Inspector'da TrainingBot ayarları yan yana.
-     İlerleme / kazanma oranı görünüyorsa daha iyi.
-     Dosya: docs/screenshots/egitim.png -->
-![Eğitim oturumu](docs/screenshots/egitim.png)
-
-Not: Oynarken öğrenilenler `PlayerPrefs` içine kaydedilir. Ön eğitimli dosyanın üzerine oyun sırasında **asla** yazılmaz. Menüden yeni oyun başlatmak, seçilen modu başlangıç haline döndürür.
-
----
-
-Geliştiriciler
-<table> <tr> <td align="center"> <a href="https://github.com/yagmurabdil"> <img src="https://github.com/yagmurabdil.png" width="100" alt="Yağmur Abdil"/><br/> <b>Yağmur Abdil</b> </a><br/> <a href="https://github.com/yagmurabdil">@yagmurabdil</a> </td> <td align="center"> <a href="https://github.com/nursezakarakaya"> <img src="https://github.com/nursezakarakaya.png" width="100" alt="Nurseza Karakaya"/><br/> <b>Nurseza Karakaya</b> </a><br/> <a href="https://github.com/nursezakarakaya">@nursezakarakaya</a> </td> <td align="center"> <a href="https://github.com/veradgrl"> <img src="https://github.com/veradgrl.png" width="100" alt="Vera Değerli"/><br/> <b>Vera Değerli</b> </a><br/> <a href="https://github.com/veradgrl">@veradgrl</a> </td> </tr> </table>
-
-
-
-
-## Lisans ve Kaynaklar
-
-<!-- ✏️ BURAYI DOLDUR: Kullanılan görsel/ses paketlerini ve lisanslarını yaz
-     (ör. "Sprite'lar: Kenney - Top-down Shooter (CC0)"). -->
+| Ad Soyad | GitHub |
+|---|---|
+| Yağmur Derin Abdil | [@yagmurabdil](https://github.com/yagmurabdil) |
+| Nurseza Karakaya | [@nursezakarakaya](https://github.com/nursezakarakaya) |
+| Vera Değerli | [@veradgrl](https://github.com/veradgrl) |
