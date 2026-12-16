@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Robot_Override
+  m_Controller: {fileID: 9100000, guid: 49de06851fd2f4ac6a8f5fcb9fe94453, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 0613962f4ae864201b5d5bee083b2fcb, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: cf11d088ce509404ca873d53178f209a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a18381b58e96e4c648f4dc26968abb12, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 633ad37c3f1be41e49d13df5d764d4c8, type: 2}
