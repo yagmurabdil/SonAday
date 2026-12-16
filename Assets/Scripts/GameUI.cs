@@ -6,7 +6,7 @@ using SonAday.Core;
 namespace SonAday
 {
     /// <summary>
-    /// Oyun arayüzü: can çubukları, tur ve skor, tur sonucu ve robotun yapay zekâ bilgisi.
+    /// Oyun ekranı: can çubukları, set ve tur skoru, tur sonucu ve robotun yapay zekâ bilgisi.
     /// Yapay zekâ paneli robotun rastgele karar oranının zamanla düştüğünü gösterir.
     /// </summary>
     public class GameUI : MonoBehaviour
@@ -35,13 +35,14 @@ namespace SonAday
             if (roundManager != null) roundManager.RoundEnded -= OnRoundEnded;
         }
 
-        private void OnRoundEnded(bool playerWon) => resultText.text = HudFormatter.RoundResult(playerWon);
+        private void OnRoundEnded(bool playerWon, MatchEvent result) =>
+            resultText.text = MatchTexts.RoundResult(playerWon, result);
 
         private void Update()
         {
             playerHealthBar.value = player.Health.Normalized;
             robotHealthBar.value = robot.Health.Normalized;
-            scoreText.text = HudFormatter.Score(roundManager.Round, roundManager.PlayerWins, roundManager.RobotWins);
+            scoreText.text = MatchTexts.Scoreboard(roundManager.Match);
             if (!roundManager.RoundOver) resultText.text = "";
 
             var agent = robotBrain.Agent;
