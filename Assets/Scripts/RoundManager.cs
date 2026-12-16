@@ -1,12 +1,14 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using SonAday.Core;
 
 namespace SonAday
 {
     /// <summary>
-    /// Turları yönetir: biri ölünce turu bitirir, robota kazanma/kaybetme ödülünü verir,
-    /// kısa bir bekleme sonrası ikisini de başlangıç noktalarına döndürüp yeni turu başlatır.
+    /// Turları, setleri ve maçı yönetir. Biri ölünce turu bitirir ve robota kazanma/kaybetme
+    /// ödülünü verir. Her seti ilk 2 turu alan, maçı ilk 2 seti alan kazanır.
+    /// Maç bitmediyse kısa bir bekleme sonrası ikisini de başlangıç noktalarına döndürür.
     /// Robot her turda öğrenmeye devam eder.
     /// </summary>
     public class RoundManager : MonoBehaviour
@@ -17,15 +19,29 @@ namespace SonAday
         [Tooltip("Tur bittikten sonra yeni tura kadar beklenecek süre (saniye)")]
         public float restartDelay = 2f;
 
-        public int Round { get; private set; } = 1;
-        public int PlayerWins { get; private set; }
-        public int RobotWins { get; private set; }
-        public bool RoundOver { get; private set; }
+        [Header("Maç Kuralları")]
+        [Tooltip("Bir seti kazanmak için gereken tur sayısı")]
+        public int roundsToWinSet = 2;
+        [Tooltip("Maçı kazanmak için gereken set sayısı")]
+        public int setsToWinMatch = 2;
 
-        /// <summary>Tur bitince çağrılır (true = oyuncu kazandı)</summary>
-        public event Action<bool> RoundEnded;
+        /// <summary>Toplam oynanan tur sayısı.</summary>
+        public int Round { get; private set; } = 1;
+        public bool RoundOver { get; private set; }
+        public MatchState Match { get; private set; }
+
+        /// <summary>Tur bitince çağrılır: (oyuncu kazandı mı, turun maçtaki sonucu)</summary>
+        public event Action<bool, MatchEvent> RoundEnded;
+
+        /// <summary>Maç bitince çağrılır (true = oyuncu kazandı)</summary>
+        public event Action<bool> MatchEnded;
 
         private Vector2 playerStart, robotStart;
+
+        private void Awake()
+        {
+            Match = new MatchState(roundsToWinSet, setsToWinMatch);
+        }
 
         private void Start()
         {
@@ -47,12 +63,13 @@ namespace SonAday
             RoundOver = true;
 
             bool playerWon = dead == robot;
-            if (playerWon) PlayerWins++;
-            else RobotWins++;
+            MatchEvent result = Match.RegisterRound(playerWon);
 
             robotBrain.EndRound(!playerWon);
-            RoundEnded?.Invoke(playerWon);
-            StartCoroutine(StartNextRound());
+            RoundEnded?.Invoke(playerWon, result);
+
+            if (result == MatchEvent.MatchEnded) MatchEnded?.Invoke(Match.PlayerWonMatch);
+            else StartCoroutine(StartNextRound());
         }
 
         private IEnumerator StartNextRound()

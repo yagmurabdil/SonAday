@@ -126,7 +126,7 @@ namespace SonAday
             else if (Random.value < fireChance) player.TryUse(ActionType.Ates);
         }
 
-        private void OnRoundEnded(bool playerWon)
+        private void OnRoundEnded(bool playerWon, MatchEvent result)
         {
             Plan.RegisterRound(!playerWon);
 
